@@ -1,8 +1,8 @@
 # Atividade Docker + CI — Ivan Bentes Bulcão Cromwell Filho
 
 **Aluno(a):** Ivan Bentes Bulcão Cromwell Filho
-**Turma:** `[PREENCHER — ex.: Full Stack Noturno / Módulo 09]`
-**Data:** `[PREENCHER]`
+**Turma:** Full Stack Noturno
+**Data:** 27-07-2026
 **Aplicação usada:** `docker/getting-started-app` — To-Do em Node.js
 
 ---
@@ -31,7 +31,7 @@ Para derrubar: `docker compose down` (mantém os dados) ou `docker compose down 
 
 **Imagem base:** `node:20-alpine`
 **Usuário de execução:** `node` (uid 1000, não-root)
-**Tamanho final da imagem:** `[PREENCHER — o valor que aparecer em docker images]`
+**Tamanho final da imagem:** 157 KB
 
 **Por que o multi-stage ajuda?**
 Porque os compiladores (`g++`, `make`, `python3`) e o cache do npm ficam presos no estágio de build e nunca entram na imagem final — o resultado é uma imagem bem menor e com uma superfície de ataque reduzida, já que ferramentas de compilação não ficam disponíveis para quem eventualmente comprometer o container.
