@@ -1,0 +1,29 @@
+# Dependências: são reinstaladas dentro do container
+node_modules
+npm-debug.log*
+
+# Controle de versão e CI
+.git
+.gitignore
+.github
+
+# Documentação e prints (não têm nada a ver com o runtime)
+*.md
+docs
+
+# Segredos e arquivos de infraestrutura
+.env
+.env.example
+Dockerfile
+.dockerignore
+compose.yaml
+docker-compose.yml
+
+# Testes e bancos locais
+spec
+*.db
+
+# Editor / SO
+.vscode
+.DS_Store
+Thumbs.db

@@ -1,0 +1,74 @@
+name: todo-docker-ci
+
+services:
+  # ---------------------------------------------------------
+  # Aplicação Node.js (To-Do)
+  # ---------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: todo-app:v1
+    container_name: todo-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # "db" é o nome do serviço: o DNS interno do Docker resolve isso
+      MYSQL_HOST: db
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DB: ${MYSQL_DB}
+    depends_on:
+      db:
+        # Só sobe depois que o healthcheck do banco passar.
+        # Sem isso o app estoura com ECONNREFUSED (wait-port tem
+        # timeout de apenas 10s no código da aplicação).
+        condition: service_healthy
+    networks:
+      - todo-net
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3000/items', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  # ---------------------------------------------------------
+  # Banco de dados MySQL
+  # ATENÇÃO: nenhuma porta publicada. O banco só é alcançável
+  # de dentro da rede todo-net — o host não enxerga a 3306.
+  # ---------------------------------------------------------
+  db:
+    image: mysql:8.0
+    container_name: todo-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DB}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - todo-mysql-data:/var/lib/mysql
+    networks:
+      - todo-net
+    healthcheck:
+      test: ["CMD-SHELL", 'mysqladmin ping -h 127.0.0.1 -u root -p"$$MYSQL_ROOT_PASSWORD" --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+# Rede e volume declarados explicitamente. O Compose prefixa os dois com o
+# nome do projeto (todo-docker-ci_), o que evita conflito com a rede e o
+# volume criados "na mão" na Parte 3 da atividade.
+networks:
+  todo-net:
+    driver: bridge
+
+volumes:
+  todo-mysql-data:

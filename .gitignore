@@ -1,0 +1,22 @@
+# Dependências
+node_modules/
+npm-debug.log*
+
+# Segredos — NUNCA commitar (vale -1,0 ponto na atividade)
+.env
+.env.local
+
+# Bancos locais
+*.db
+*.sqlite
+*.sqlite3
+todo.db
+
+# Editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Saída temporária do smoke test
+resposta.json
