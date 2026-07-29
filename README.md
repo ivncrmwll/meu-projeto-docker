@@ -31,7 +31,7 @@ Para derrubar: `docker compose down` (mantém os dados) ou `docker compose down 
 
 **Imagem base:** `node:20-alpine`
 **Usuário de execução:** `node` (uid 1000, não-root)
-**Tamanho final da imagem:** 157 KB
+**Tamanho final da imagem:** 238 MB
 
 **Por que o multi-stage ajuda?**
 Porque os compiladores (`g++`, `make`, `python3`) e o cache do npm ficam presos no estágio de build e nunca entram na imagem final — o resultado é uma imagem bem menor e com uma superfície de ataque reduzida, já que ferramentas de compilação não ficam disponíveis para quem eventualmente comprometer o container.
